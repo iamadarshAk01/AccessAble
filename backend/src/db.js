@@ -55,3 +55,54 @@ export async function saveScan(result) {
     conn.release();
   }
 }
+export async function getHistory() {
+  const [rows] = await pool.query(
+    `SELECT scan_id, url, scanned_at, total_issues, critical_count,
+            serious_count, moderate_count, minor_count, previous_scan_id
+     FROM scans ORDER BY scan_id DESC LIMIT 50`
+  );
+  return rows;
+}
+
+export async function getScanWithIssues(scanId) {
+  const [scans] = await pool.query("SELECT * FROM scans WHERE scan_id = ?", [scanId]);
+  if (scans.length === 0) return null;
+  const [issues] = await pool.query(
+    "SELECT * FROM issues WHERE scan_id = ? ORDER BY issue_id",
+    [scanId]
+  );
+  return { ...scans[0], issues };
+}
+
+// Compares a scan with the previous scan of the same URL
+export async function compareWithPrevious(scanId) {
+  const current = await getScanWithIssues(scanId);
+  if (!current) return { status: 404, error: "Scan not found" };
+  if (!current.previous_scan_id) {
+    return { status: 400, error: "No earlier scan of this URL to compare with" };
+  }
+  const previous = await getScanWithIssues(current.previous_scan_id);
+
+  const key = (i) => `${i.rule_id}|${i.selector}|${i.element_html}`;
+  const prevKeys = new Set(previous.issues.map(key));
+  const currKeys = new Set(current.issues.map(key));
+
+  const fixed = previous.issues.filter((i) => !currKeys.has(key(i)));
+  const remaining = current.issues.filter((i) => prevKeys.has(key(i)));
+  const added = current.issues.filter((i) => !prevKeys.has(key(i)));
+
+  const { issues: _a, ...currentInfo } = current;
+  const { issues: _b, ...previousInfo } = previous;
+
+  return {
+    status: 200,
+    data: {
+      current: currentInfo,
+      previous: previousInfo,
+      summary: { fixed: fixed.length, remaining: remaining.length, new: added.length },
+      fixed,
+      remaining,
+      new: added,
+    },
+  };
+}

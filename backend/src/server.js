@@ -3,8 +3,7 @@ import cors from "cors";
 import path from "path";
 import { fileURLToPath } from "url";
 import { scanUrl } from "./scanner.js";
-import { saveScan } from "./db.js";
-
+import { saveScan, getHistory, getScanWithIssues, compareWithPrevious } from "./db.js";
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const app = express();
 app.use(cors());
@@ -43,7 +42,33 @@ app.post("/api/scan", async (req, res) => {
     res.status(500).json({ error: "Could not scan this page: " + err.message });
   }
 });
+app.get("/api/scans", async (req, res) => {
+  try {
+    res.json(await getHistory());
+  } catch (err) {
+    res.status(500).json({ error: err.message });
+  }
+});
 
+app.get("/api/scans/:id", async (req, res) => {
+  try {
+    const scan = await getScanWithIssues(Number(req.params.id));
+    if (!scan) return res.status(404).json({ error: "Scan not found" });
+    res.json(scan);
+  } catch (err) {
+    res.status(500).json({ error: err.message });
+  }
+});
+
+app.get("/api/scans/:id/compare", async (req, res) => {
+  try {
+    const out = await compareWithPrevious(Number(req.params.id));
+    if (out.error) return res.status(out.status).json({ error: out.error });
+    res.json(out.data);
+  } catch (err) {
+    res.status(500).json({ error: err.message });
+  }
+});
 app.listen(5000, (err) => {
   if (err) {
     console.error("Could not start server:", err);
