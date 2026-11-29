@@ -1,0 +1,102 @@
+.container { max-width: 860px; margin: 0 auto; padding: 24px 16px 60px; }
+header h1 { color: var(--brand); margin: 0; font-size: 2rem; }
+header p { color: var(--muted); margin: 4px 0 24px; }
+
+.scan-form { display: flex; flex-wrap: wrap; gap: 8px; align-items: end; }
+.field { flex: 1 1 320px; display: flex; flex-direction: column; gap: 4px; }
+.field label { font-weight: 600; }
+.field input {
+  padding: 10px 12px; font-size: 1rem;
+  border: 2px solid var(--border); border-radius: 8px; background: #fff;
+}
+.field input:focus, button:focus-visible, a:focus-visible {
+  outline: 3px solid #f59e0b; outline-offset: 2px;
+}
+button {
+  padding: 11px 22px; font-size: 1rem; font-weight: 600;
+  background: var(--brand); color: #fff; border: none;
+  border-radius: 8px; cursor: pointer;
+}
+button:disabled { opacity: 0.6; cursor: wait; }
+
+.error {
+  margin-top: 16px; padding: 12px 14px; border-radius: 8px;
+  background: #fde8e8; color: #7f1d1d; border: 1px solid #f5b5b5;
+}
+.status { margin-top: 16px; color: var(--muted); }
+
+.results { margin-top: 28px; }
+.results h2 { margin: 0 0 4px; }
+.meta { color: var(--muted); margin: 0 0 16px; word-break: break-all; }
+
+.summary { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 10px; margin-bottom: 20px; }
+.summary-card {
+  background: var(--card); border: 1px solid var(--border);
+  border-top-width: 5px; border-radius: 8px; padding: 10px 12px;
+}
+.summary-card .num { font-size: 1.8rem; font-weight: 700; }
+.summary-card .label { text-transform: capitalize; color: var(--muted); }
+
+.sev-critical { border-top-color: #b91c1c; }
+.sev-serious  { border-top-color: #c2410c; }
+.sev-moderate { border-top-color: #a16207; }
+.sev-minor    { border-top-color: #1d4ed8; }
+
+.issue { background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 14px; margin-bottom: 12px; }
+.issue h3 { margin: 6px 0; font-size: 1.05rem; }
+.badge {
+  display: inline-block; padding: 2px 10px; border-radius: 999px;
+  font-size: 0.8rem; font-weight: 700; text-transform: uppercase; color: #fff;
+}
+.badge.critical { background: #b91c1c; }
+.badge.serious  { background: #c2410c; }
+.badge.moderate { background: #8a5a00; }
+.badge.minor    { background: #1d4ed8; }
+.rule { color: var(--muted); font-size: 0.9rem; margin-left: 8px; }
+pre {
+  background: #0f172a; color: #e2e8f0; padding: 10px 12px; border-radius: 6px;
+  overflow-x: auto; font-size: 0.85rem; margin: 8px 0;
+}
+.issue a { color: var(--brand); }
+.clean { background: #e6f6ec; border: 1px solid #9ad3ae; color: #14532d; padding: 14px; border-radius: 8px; }
+.note { margin-top: 24px; color: var(--muted); font-size: 0.9rem; }
+button:disabled { opacity: 0.6; cursor: wait; }
+
+.status { margin-top: 16px; color: var(--muted); }
+.error {
+  margin-top: 16px; padding: 12px 14px; border-radius: 8px;
+  background: #fde8e8; color: #7f1d1d; border: 1px solid #f5b5b5;
+}
+
+.results { margin-top: 28px; }
+.results h2 { margin: 0 0 4px; }
+.meta { color: var(--muted); margin: 0 0 16px; word-break: break-all; }
+
+.summary { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 10px; margin-bottom: 20px; }
+.summary-card {
+  background: var(--card); border: 1px solid var(--border);
+  border-top-width: 5px; border-radius: 8px; padding: 10px 12px;
+}
+.summary-card .num { font-size: 1.8rem; font-weight: 700; }
+.summary-card .label { text-transform: capitalize; color: var(--muted); }
+.sev-critical { border-top-color: #b91c1c; }
+.sev-serious  { border-top-color: #c2410c; }
+.sev-moderate { border-top-color: #a16207; }
+.sev-minor    { border-top-color: #1d4ed8; }
+
+.issue { background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 14px; margin-bottom: 12px; }
+.issue h3 { margin: 6px 0; font-size: 1.05rem; }
+.badge {
+  display: inline-block; padding: 2px 10px; border-radius: 999px;
+  font-size: 0.8rem; font-weight: 700; text-transform: uppercase; color: #fff;
+}
+.badge.critical { background: #b91c1c; }
+.badge.serious  { background: #c2410c; }
+.badge.moderate { background: #8a5a00; }
+.badge.minor    { background: #1d4ed8; }
+.rule { color: var(--muted); font-size: 0.9rem; margin-left: 8px; }
+pre {
+  background: #0f172a; color: #e2e8f0; padding: 10px 12px; border-radius: 6px;
+  overflow-x: auto; font-size: 0.85rem; margin: 8px 0;
+}
+.clean { background: #e6f6ec; border: 1px solid #9ad3ae; color: #14532d; padding: 14px; border-radius: 8px; }
