@@ -3,6 +3,7 @@ import cors from "cors";
 import path from "path";
 import { fileURLToPath } from "url";
 import { scanUrl } from "./scanner.js";
+import { saveScan } from "./db.js";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const app = express();
@@ -35,10 +36,18 @@ app.post("/api/scan", async (req, res) => {
     return res.status(400).json({ error: "Enter a valid public http/https URL" });
   }
   try {
-    res.json(await scanUrl(url));
+    const result = await scanUrl(url);
+    const saved = await saveScan(result);
+    res.json({ ...result, ...saved });
   } catch (err) {
     res.status(500).json({ error: "Could not scan this page: " + err.message });
   }
 });
 
-app.listen(5000, () => console.log("API running on http://localhost:5000"));
+app.listen(5000, (err) => {
+  if (err) {
+    console.error("Could not start server:", err);
+    process.exit(1);
+  }
+  console.log("API running on http://localhost:5000");
+});
