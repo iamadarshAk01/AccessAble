@@ -110,3 +110,13 @@ pre {
 .code-label.after { color: #166534; }
 .issue a { color: var(--brand); }
 .issue a:focus-visible { outline: 3px solid #f59e0b; outline-offset: 2px; }
+.history { margin-top: 40px; }
+.table-wrap { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; background: var(--card); }
+th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--border); font-size: 0.92rem; }
+th { background: var(--brand); color: #fff; }
+.url-cell { word-break: break-all; }
+.sr-only {
+  position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0;
+  overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+}

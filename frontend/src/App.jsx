@@ -1,5 +1,6 @@
 import { useState } from "react";
 import "./App.css";
+import History from "./History.jsx";
 
 const API = "http://localhost:5000";
 const LEVELS = ["critical", "serious", "moderate", "minor"];
@@ -9,6 +10,7 @@ export default function App() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
   const [result, setResult] = useState(null);
+  const [refreshKey, setRefreshKey] = useState(0);
 
   async function handleScan(e) {
     e.preventDefault();
@@ -32,6 +34,7 @@ export default function App() {
       const data = await res.json();
       if (!res.ok) throw new Error(data.error || "Scan failed");
       setResult(data);
+      setRefreshKey((k) => k + 1);
     } catch (err) {
       setError(
         err.message === "Failed to fetch"
@@ -147,6 +150,8 @@ export default function App() {
           </p>
         </section>
       )}
+
+      <History refreshKey={refreshKey} />
     </main>
   );
 }
