@@ -55,6 +55,7 @@ export async function saveScan(result) {
     conn.release();
   }
 }
+
 export async function getHistory() {
   const [rows] = await pool.query(
     `SELECT scan_id, url, scanned_at, total_issues, critical_count,
@@ -105,4 +106,16 @@ export async function compareWithPrevious(scanId) {
       new: added,
     },
   };
+}
+
+// Returns { ruleId: guide } for the given rule ids
+export async function getGuides(ruleIds) {
+  if (ruleIds.length === 0) return {};
+  const [rows] = await pool.query(
+    "SELECT * FROM rule_guides WHERE rule_id IN (?)",
+    [ruleIds]
+  );
+  const map = {};
+  for (const r of rows) map[r.rule_id] = r;
+  return map;
 }
