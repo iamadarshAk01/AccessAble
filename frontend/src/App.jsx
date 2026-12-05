@@ -106,8 +106,45 @@ export default function App() {
               <span className="rule">{issue.ruleId}</span>
               <h3>{issue.description}</h3>
               <pre>{issue.element}</pre>
+
+              {issue.guide && (
+                <div className="guide">
+                  <h4>What this means</h4>
+                  <p>{issue.guide.simple_explanation}</p>
+
+                  <h4>Why it matters</h4>
+                  <p>{issue.guide.why_it_matters}</p>
+
+                  <h4>How to fix it</h4>
+                  <p>{issue.guide.fix_suggestion}</p>
+
+                  {(issue.guide.example_before || issue.guide.example_after) && (
+                    <div className="code-pair">
+                      <div>
+                        <p className="code-label before">Before</p>
+                        <pre>{issue.guide.example_before}</pre>
+                      </div>
+                      <div>
+                        <p className="code-label after">After</p>
+                        <pre>{issue.guide.example_after}</pre>
+                      </div>
+                    </div>
+                  )}
+                </div>
+              )}
+
+              <p>
+                <a href={issue.helpUrl} target="_blank" rel="noreferrer">
+                  Learn more about this rule (opens in a new tab)
+                </a>
+              </p>
             </article>
           ))}
+
+          <p className="note">
+            Automated checks cannot find every accessibility problem. Manual
+            review is still needed.
+          </p>
         </section>
       )}
     </main>
