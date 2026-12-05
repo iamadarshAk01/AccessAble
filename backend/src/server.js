@@ -10,7 +10,7 @@ import {
   compareWithPrevious,
   getGuides,
 } from "./db.js";
-
+import { streamReport } from "./report.js";
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const app = express();
 app.use(cors());
@@ -79,7 +79,15 @@ app.get("/api/scans/:id/compare", async (req, res) => {
     res.status(500).json({ error: err.message });
   }
 });
-
+app.get("/api/scans/:id/report", async (req, res) => {
+  try {
+    const ok = await streamReport(Number(req.params.id), res);
+    if (!ok) res.status(404).json({ error: "Scan not found" });
+  } catch (err) {
+    if (!res.headersSent) res.status(500).json({ error: err.message });
+    else res.end();
+  }
+});
 app.listen(5000, (err) => {
   if (err) {
     console.error("Could not start server:", err);
