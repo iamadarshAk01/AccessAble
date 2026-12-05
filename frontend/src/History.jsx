@@ -78,6 +78,7 @@ export default function History({ refreshKey }) {
                 <th scope="col">Critical</th>
                 <th scope="col">Serious</th>
                 <th scope="col">Compare</th>
+                <th scope="col">Report</th>
               </tr>
             </thead>
             <tbody>
@@ -101,6 +102,16 @@ export default function History({ refreshKey }) {
                     ) : (
                       "—"
                     )}
+                  </td>
+                  <td>
+                    <a
+                      href={`${API}/api/scans/${s.scan_id}/report`}
+                      target="_blank"
+                      rel="noreferrer"
+                      aria-label={`Open PDF report for scan ${s.scan_id} (opens in a new tab)`}
+                    >
+                      PDF
+                    </a>
                   </td>
                 </tr>
               ))}
