@@ -1,6 +1,7 @@
 import { useState } from "react";
 import "./App.css";
 import History from "./History.jsx";
+import Workspace from "./Workspace.jsx";
 
 const API = "http://localhost:5000";
 const LEVELS = ["critical", "serious", "moderate", "minor"];
@@ -135,6 +136,11 @@ export default function App() {
                   )}
                 </div>
               )}
+
+              <details className="ws-details">
+                <summary>Open correction workspace</summary>
+                <Workspace issue={issue} index={i} />
+              </details>
 
               <p>
                 <a href={issue.helpUrl} target="_blank" rel="noreferrer">

@@ -128,3 +128,18 @@ button.small { padding: 5px 12px; font-size: 0.85rem; }
 .cmp-fixed { border-left-color: #166534; }
 .cmp-remaining { border-left-color: #a16207; }
 .cmp-new { border-left-color: #b91c1c; }
+.workspace { margin-top: 12px; border: 1px solid var(--border); border-radius: 8px; padding: 12px; background: #f8fafc; }
+.workspace h4 { margin: 0 0 8px; color: var(--brand); }
+.ws-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; }
+.ws-title { display: block; font-weight: 700; margin: 0 0 4px; }
+.ws-grid pre { margin: 0; min-height: 110px; white-space: pre-wrap; word-break: break-word; }
+.ws-grid textarea {
+  width: 100%; min-height: 110px; padding: 10px 12px;
+  font-family: Consolas, monospace; font-size: 0.85rem;
+  background: #0f172a; color: #e2e8f0;
+  border: 2px solid var(--border); border-radius: 6px;
+}
+textarea:focus-visible { outline: 3px solid #f59e0b; outline-offset: 2px; }
+.ws-actions { display: flex; gap: 8px; margin-top: 10px; flex-wrap: wrap; }
+button.secondary { background: #fff; color: var(--brand); border: 2px solid var(--brand); }
+.ws-note { color: var(--muted); font-size: 0.85rem; margin: 8px 0 0; }
