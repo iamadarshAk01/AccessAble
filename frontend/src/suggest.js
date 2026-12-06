@@ -10,10 +10,18 @@ export function suggestFix(ruleId, html) {
       return el.replace(/<img/i, '<img alt="Describe this image here"');
 
     case "button-name":
-      return el.replace(/<button([^>]*)>\s*<\/button>/i, "<button$1>Button text</button>");
+      // empty button: add text. Icon-only button: add an aria-label.
+      if (/<button([^>]*)>\s*<\/button>/i.test(el)) {
+        return el.replace(/<button([^>]*)>\s*<\/button>/i, "<button$1>Button text</button>");
+      }
+      return el.replace(/^<button(?=[\s>])/i, '<button aria-label="Describe what this button does"');
 
     case "link-name":
-      return el.replace(/<a([^>]*)>\s*<\/a>/i, "<a$1>Link text</a>");
+      // empty link: add text. Icon-only link: add an aria-label.
+      if (/<a([^>]*)>\s*<\/a>/i.test(el)) {
+        return el.replace(/<a([^>]*)>\s*<\/a>/i, "<a$1>Link text</a>");
+      }
+      return el.replace(/^<a(?=[\s>])/i, '<a aria-label="Describe where this link goes"');
 
     case "label": {
       const m = el.match(/\sid=["']([^"']+)["']/i);

@@ -95,7 +95,7 @@ export default function History({ refreshKey }) {
                       <button
                         className="small"
                         onClick={() => handleCompare(s.scan_id)}
-                        aria-label={`Compare scan ${s.scan_id} with scan ${s.previous_scan_id}`}
+                        aria-label={`vs #${s.previous_scan_id}: compare scan ${s.scan_id} with scan ${s.previous_scan_id}`}
                       >
                         vs #{s.previous_scan_id}
                       </button>
