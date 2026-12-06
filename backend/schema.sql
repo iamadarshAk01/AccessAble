@@ -90,7 +90,91 @@ REPLACE INTO rule_guides VALUES
  'The title is the first thing a screen reader announces, and it also labels the browser tab, history and bookmarks.',
  'Add a short, meaningful title element inside the head of the page.',
  '<head></head>',
- '<head><title>Contact us - AccessAble</title></head>');
+ '<head><title>Contact us - AccessAble</title></head>'),
+
+('label-content-name-mismatch',
+ 'The hidden label of a button or link (its aria-label) must include the same words people can see on it.',
+ 'People who use voice control say the words they see on the screen. If the hidden label is different, the command fails and they cannot activate the control.',
+ 'Make the aria-label start with the visible text, or remove the aria-label so the visible text is used.',
+ '<button aria-label="Submit form">Send</button>',
+ '<button aria-label="Send form">Send</button>'),
+
+('marquee',
+ 'Scrolling or moving text made with the marquee element cannot be paused or stopped.',
+ 'Moving text is hard to read for people with low vision or reading difficulties, and it can distract people with attention or cognitive disabilities.',
+ 'Remove the marquee element and show the text as normal static content. If movement is needed, give users a way to pause it.',
+ '<marquee>Latest news</marquee>',
+ '<p>Latest news</p>'),
+
+('select-name',
+ 'A dropdown menu needs a label that says what the user is choosing.',
+ 'Screen reader users hear only "combo box" if the dropdown has no label, so they do not know what to select.',
+ 'Add a label element connected to the select with matching for and id values.',
+ '<select><option>India</option></select>',
+ '<label for="country">Country</label> <select id="country"><option>India</option></select>'),
+
+('input-button-name',
+ 'A form button made with the input element needs text that says what it does.',
+ 'Without text, screen readers announce only "button", so users cannot tell what pressing it will do.',
+ 'Add a value attribute with clear text to the input button.',
+ '<input type="submit">',
+ '<input type="submit" value="Send">'),
+
+('input-image-alt',
+ 'An image used as a button needs alt text that says what the button does.',
+ 'Screen reader users cannot see the picture, so the alt text is the only way they learn what the button does.',
+ 'Add an alt attribute that describes the action, not the picture.',
+ '<input type="image" src="go.png">',
+ '<input type="image" src="go.png" alt="Search">'),
+
+('frame-title',
+ 'An iframe (an embedded page, video or map) needs a title that describes its content.',
+ 'Screen reader users move through frames by their titles. Without one, they cannot tell what is inside.',
+ 'Add a title attribute to the iframe that describes what it shows.',
+ '<iframe src="map.html"></iframe>',
+ '<iframe src="map.html" title="Map of our campus"></iframe>'),
+
+('meta-viewport',
+ 'The page must not stop users from zooming in on mobile devices.',
+ 'People with low vision zoom in to read. Blocking zoom makes the page unusable for them.',
+ 'Remove user-scalable=no and any maximum-scale limit from the viewport meta tag.',
+ '<meta name="viewport" content="width=device-width, user-scalable=no">',
+ '<meta name="viewport" content="width=device-width, initial-scale=1">'),
+
+('bypass',
+ 'The page needs a way to skip repeated blocks such as the menu and jump straight to the main content.',
+ 'Keyboard users would otherwise press Tab through every menu link on every page before reaching the content.',
+ 'Add a skip link at the top of the page, or use landmark elements like main and nav.',
+ '<body><nav>...</nav><div>Content</div></body>',
+ '<body><a href="#main">Skip to main content</a><nav>...</nav><main id="main">Content</main></body>'),
+
+('aria-hidden-focus',
+ 'Content hidden from screen readers with aria-hidden must not contain items that can still be reached with the keyboard.',
+ 'Keyboard users would land on something that screen readers do not announce, which is confusing.',
+ 'Remove aria-hidden, or make the inner buttons and links unfocusable (for example with the hidden attribute or tabindex=-1).',
+ '<div aria-hidden="true"><button>Close</button></div>',
+ '<div><button>Close</button></div>'),
+
+('nested-interactive',
+ 'A control such as a button or link must not contain another clickable control.',
+ 'Screen readers and keyboards handle nested controls badly, so one of them often cannot be used.',
+ 'Use only one interactive element. Move the inner control outside, or style one element to look like both.',
+ '<a href="/home"><button>Home</button></a>',
+ '<a href="/home">Home</a>'),
+
+('list',
+ 'A list made with ul or ol may contain only list items.',
+ 'Screen readers announce how many items a list has. Other elements inside break that and confuse users.',
+ 'Put every item inside li elements, and keep other tags outside the list.',
+ '<ul><div>One</div></ul>',
+ '<ul><li>One</li></ul>'),
+
+('scrollable-region-focusable',
+ 'A box that scrolls must be reachable with the keyboard.',
+ 'Keyboard users cannot scroll the content with the arrow keys if the box cannot receive focus.',
+ 'Add tabindex="0" to the scrollable box, or make sure it contains something focusable.',
+ '<div style="overflow:auto; height:100px">Long text...</div>',
+ '<div tabindex="0" style="overflow:auto; height:100px">Long text...</div>');
 
 -- Optional: create a project user (choose your own password)
 -- CREATE USER 'accessable_user'@'localhost' IDENTIFIED BY 'choose_a_password';
