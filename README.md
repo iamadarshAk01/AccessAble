@@ -27,8 +27,8 @@ React (Vite), Node.js, Express.js, MySQL, axe-core, Playwright, PDFKit
 Requirements: Node.js 18 or above and MySQL 8.
 
 1. Create a MySQL database named `accessable` and the tables `scans`, `issues`
-   and `rule_guides` (see `backend/schema.sql` if provided).
-2. Backend:
+   and `rule_guides` by running `backend/schema.sql`.
+   2. Backend:
 
    ```
    cd backend
